@@ -1,0 +1,36 @@
+---Sistema Adaptativo de Procesamiento de Documentos
+
+----Proyecto Final - Programación Orientada a Objetos**
+
+Este proyecto implementa un sistema que adapta su comportamiento en tiempo de ejecución utilizando el patrón de diseño **Strategy** y **Java Reflection**, combinando componentes escritos en **Java 21** y **Scala 3**. El sistema evalúa métricas (tamaño del documento y latencia) para decidir dinámicamente qué plugin de procesamiento usar.
+
+-----------Arquitectura del Proyecto
+
+El sistema está construido con una arquitectura de módulos Maven:
+
+*   `plugin-api`: Contrato de la interfaz `DocumentProcessor` (Java).
+*   `domain`: Entidades de negocio (`Documento`).
+*   `adaptive-core`: Monitor adaptativo (métricas/reglas) y `PluginManager` (Reflection).
+*   `plugins-java`: Implementaciones `FastProcessor` y `SafeProcessor`.
+*   `plugins-scala`: Implementación `PreciseProcessor` (Scala).
+*   `persistence`: Persistencia de registros usando JDBC y H2 Database.
+*   `launcher`: Punto de entrada (Clase `Main`).
+
+------------Tecnologías Utilizadas
+
+*   **Java 21 (LTS)** - Lenguaje principal.
+*   **Scala 3.3** - Lenguaje para el plugin de alta precisión.
+*   **Maven** - Gestión de dependencias y compilación multi-módulo.
+*   **JUnit 5** - Pruebas unitarias.
+*   **H2 Database** - Base de datos SQL en memoria (JDBC).
+
+-------------Cómo Compilar y Ejecutar
+
+-------------Prerrequisitos
+*   JDK 21 instalado.
+*   Maven 
+
+-------------Compilar y ejecutar pruebas
+Desde la raíz del proyecto, ejecutar:
+```bash
+./mvnw clean verify

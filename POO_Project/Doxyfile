@@ -1,0 +1,10 @@
+PROJECT_NAME           = "Sistema Adaptativo de Documentos"
+OUTPUT_DIRECTORY       = docs/doxygen
+INPUT                  = .
+RECURSIVE              = YES
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = YES
+EXTRACT_STATIC         = YES
+SOURCE_BROWSER         = YES
