@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../../jacoco-resources/report.gif" type="image/gif"/><title>AdaptiveMonitor.java</title><link rel="stylesheet" href="../../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../../index.html" class="el_report">launcher</a> &gt; <a href="../index.html" class="el_bundle">adaptive-core</a> &gt; <a href="index.source.html" class="el_package">pe.utp</a> &gt; <span class="el_source">AdaptiveMonitor.java</span></div><h1>AdaptiveMonitor.java</h1><pre class="source lang-java linenums">package pe.utp;
+
+import java.util.*;
+import java.util.function.*;
+import java.time.Instant;
+
+/** Monitor de una sesión. Evalúa las reglas en orden y conserva la última latencia. */
+public final class AdaptiveMonitor {
+<span class="fc" id="L9">    private record Regla(Predicate&lt;Context&gt; aplica, String id, String motivo) {}</span>
+<span class="fc" id="L10">    private final List&lt;Regla&gt; reglas = List.of(</span>
+        new Regla(Context::grande,&quot;Precise&quot;,&quot;Tamaño igual o superior al límite&quot;),
+        new Regla(Context::lento,&quot;Safe&quot;,&quot;Latencia anterior superior al límite&quot;),
+<span class="fc" id="L13">        new Regla(c -&gt; true,&quot;Fast&quot;,&quot;Tamaño y latencia normales&quot;));</span>
+    private final PluginManager gestor;
+    private final int bytes;
+    private final long ms;
+    private final LongSupplier reloj;
+    private long anterior;
+
+    public AdaptiveMonitor(PluginManager gestor, int bytes, long ms) {
+<span class="fc" id="L21">        this(gestor, bytes, ms, System::nanoTime);</span>
+<span class="fc" id="L22">    }</span>
+    /** Permite reproducir una demora sin dormir el hilo ni falsear mediciones reales. */
+<span class="fc" id="L24">    public AdaptiveMonitor(PluginManager gestor, int bytes, long ms, LongSupplier reloj) {</span>
+<span class="pc bpc" id="L25" title="1 of 4 branches missed.">        if (bytes &lt;= 0 || ms &lt;= 0) throw new IllegalArgumentException(&quot;Umbrales positivos requeridos&quot;);</span>
+<span class="fc" id="L26">        this.gestor = gestor;</span>
+<span class="fc" id="L27">        this.bytes = bytes;</span>
+<span class="fc" id="L28">        this.ms = ms;</span>
+<span class="fc" id="L29">        this.reloj = reloj;</span>
+<span class="fc" id="L30">    }</span>
+    public Registro procesar(Documento d) {
+<span class="fc" id="L32">        Context c = new Context(d.bytes(), anterior, bytes, ms);</span>
+<span class="fc" id="L33">        Regla r = reglas.stream().filter(x -&gt; x.aplica().test(c)).findFirst().orElseThrow();</span>
+<span class="fc" id="L34">        DocumentProcessor p = gestor.obtener(r.id(), c);</span>
+<span class="fc" id="L35">        long inicio = reloj.getAsLong();</span>
+<span class="fc" id="L36">        Analisis a = p.execute(d).valor();</span>
+<span class="fc" id="L37">        anterior = (reloj.getAsLong() - inicio) / 1_000_000;</span>
+<span class="fc" id="L38">        String salida = &quot;Caracteres = &quot; + a.caracteres() + &quot;, palabras = &quot; + a.palabras() + &quot;. &quot; + a.detalle();</span>
+<span class="fc" id="L39">        return new Registro(0, Instant.now().toString(), d.nombre(), c.bytes(), c.latenciaMs(),</span>
+<span class="fc" id="L40">                            p.id(), r.motivo(), anterior, salida, &quot;&quot;);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Procesador adaptativo de documentos: Archivo de código fuente plugin-api/src/main/java/pe/utp/BaseProcessor.java</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Procesador adaptativo de documentos
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Buscar');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function() { init_codefold(0); });
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_c794da49e2581e3c56ee52731a7c908c.html">plugin-api</a></li><li class="navelem"><a class="el" href="dir_a10d8a053d95a398f00a1bd096efdbd0.html">src</a></li><li class="navelem"><a class="el" href="dir_66dd647ccfd7d262feb7dddbb551d25f.html">main</a></li><li class="navelem"><a class="el" href="dir_1506f1e9ea429df5732724e284a30287.html">java</a></li><li class="navelem"><a class="el" href="dir_ed261f15472666554ad43df50b28fde0.html">pe</a></li><li class="navelem"><a class="el" href="dir_b11ec60cc4eea79a220ced87f56b440f.html">utp</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle"><div class="title">BaseProcessor.java</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="BaseProcessor_8java.html">Ir a la documentación de este archivo.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="keyword">package </span>pe.utp;</div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
+<div class="foldopen" id="foldopen00004" data-start="{" data-end="};">
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno"><a class="line" href="classpe_1_1utp_1_1BaseProcessor.html">    4</a></span><span class="keyword">public</span> <span class="keyword">abstract</span> <span class="keyword">class </span><a class="code hl_class" href="classpe_1_1utp_1_1BaseProcessor.html">BaseProcessor</a> <span class="keyword">implements</span> <a class="code hl_interface" href="interfacepe_1_1utp_1_1DocumentProcessor.html">DocumentProcessor</a> {</div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno"><a class="line" href="classpe_1_1utp_1_1BaseProcessor.html#aa549be898a2b1e2213cfcb8c24f5a452">    5</a></span>    <span class="keyword">protected</span> <span class="keyword">abstract</span> String <a class="code hl_function" href="classpe_1_1utp_1_1BaseProcessor.html#aa549be898a2b1e2213cfcb8c24f5a452">detalle</a>(<a class="code hl_function" href="namespacepe_1_1utp.html#ae80a3bd560e72516dc99b00ed2a995a5">Documento</a> doc);</div>
+<div class="foldopen" id="foldopen00006" data-start="{" data-end="}">
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno"><a class="line" href="classpe_1_1utp_1_1BaseProcessor.html#aa5d8200b9b55f07f99df505c923dea3b">    6</a></span>    @Override <span class="keyword">public</span> <span class="keyword">final</span> Result&lt;Analisis&gt; <a class="code hl_function" href="classpe_1_1utp_1_1BaseProcessor.html#aa5d8200b9b55f07f99df505c923dea3b">execute</a>(<a class="code hl_function" href="namespacepe_1_1utp.html#ae80a3bd560e72516dc99b00ed2a995a5">Documento</a> doc) {</div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span>        <span class="keywordflow">return</span> <span class="keyword">new</span> Result&lt;&gt;(<span class="keyword">new</span> <a class="code hl_function" href="namespacepe_1_1utp.html#ac3e9c678a83099fe616d83c2285b104e">Analisis</a>(doc.caracteres(), doc.palabras().size(), <a class="code hl_function" href="classpe_1_1utp_1_1BaseProcessor.html#aa549be898a2b1e2213cfcb8c24f5a452">detalle</a>(doc)));</div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span>    }</div>
+</div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span>}</div>
+</div>
+<div class="ttc" id="aclasspe_1_1utp_1_1BaseProcessor_html"><div class="ttname"><a href="classpe_1_1utp_1_1BaseProcessor.html">pe.utp.BaseProcessor</a></div><div class="ttdef"><b>Definition</b> <a href="BaseProcessor_8java_source.html#l00004">BaseProcessor.java:4</a></div></div>
+<div class="ttc" id="aclasspe_1_1utp_1_1BaseProcessor_html_aa549be898a2b1e2213cfcb8c24f5a452"><div class="ttname"><a href="classpe_1_1utp_1_1BaseProcessor.html#aa549be898a2b1e2213cfcb8c24f5a452">pe.utp.BaseProcessor.detalle</a></div><div class="ttdeci">abstract String detalle(Documento doc)</div></div>
+<div class="ttc" id="aclasspe_1_1utp_1_1BaseProcessor_html_aa5d8200b9b55f07f99df505c923dea3b"><div class="ttname"><a href="classpe_1_1utp_1_1BaseProcessor.html#aa5d8200b9b55f07f99df505c923dea3b">pe.utp.BaseProcessor.execute</a></div><div class="ttdeci">final Result&lt; Analisis &gt; execute(Documento doc)</div><div class="ttdef"><b>Definition</b> <a href="BaseProcessor_8java_source.html#l00006">BaseProcessor.java:6</a></div></div>
+<div class="ttc" id="ainterfacepe_1_1utp_1_1DocumentProcessor_html"><div class="ttname"><a href="interfacepe_1_1utp_1_1DocumentProcessor.html">pe.utp.DocumentProcessor</a></div><div class="ttdef"><b>Definition</b> <a href="DocumentProcessor_8java_source.html#l00004">DocumentProcessor.java:4</a></div></div>
+<div class="ttc" id="anamespacepe_1_1utp_html_ac3e9c678a83099fe616d83c2285b104e"><div class="ttname"><a href="namespacepe_1_1utp.html#ac3e9c678a83099fe616d83c2285b104e">pe.utp.Analisis</a></div><div class="ttdeci">record Analisis(int caracteres, int palabras, String detalle)</div><div class="ttdef"><b>Definition</b> <a href="Analisis_8java_source.html#l00004">Analisis.java:4</a></div></div>
+<div class="ttc" id="anamespacepe_1_1utp_html_ae80a3bd560e72516dc99b00ed2a995a5"><div class="ttname"><a href="namespacepe_1_1utp.html#ae80a3bd560e72516dc99b00ed2a995a5">pe.utp.Documento</a></div><div class="ttdeci">record Documento(String nombre, String texto)</div><div class="ttdef"><b>Definition</b> <a href="Documento_8java_source.html#l00007">Documento.java:7</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Generado por&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

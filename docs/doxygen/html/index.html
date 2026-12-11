@@ -1,0 +1,148 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Procesador adaptativo de documentos: Arquitectura del procesador de documentos</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Procesador adaptativo de documentos
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Buscar');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Arquitectura del procesador de documentos </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="md_docs_2architecture"></a> </p>
+<h1><a class="anchor" id="autotoc_md1"></a>
+Problema y alcance</h1>
+<p>Un estudiante quiere conocer la extensión de sus apuntes y detectar términos repetidos en textos largos. Un conteo simple le basta para una nota breve. El sistema conserva el mismo contrato de salida en todos los casos y decide cuánto análisis adicional ejecutar. Se admite una línea de consola o un TXT UTF-8 que quepa en memoria. La solución está pensada para uso local y un operador por sesión.</p>
+<h1><a class="anchor" id="autotoc_md2"></a>
+Requisitos y criterios de aceptación</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">ID   </th><th class="markdownTableHeadNone">Función   </th><th class="markdownTableHeadNone">Evidencia reproducible    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">RF1   </td><td class="markdownTableBodyNone">Validar nombre y contenido   </td><td class="markdownTableBodyNone">Una cadena de espacios se rechaza y el menú sigue disponible    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">RF2   </td><td class="markdownTableBodyNone">Contar puntos de código y palabras   </td><td class="markdownTableBodyNone">La entrada Sol mar produce 7 caracteres y 2 palabras    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">RF3   </td><td class="markdownTableBodyNone">Seleccionar por tamaño y tiempo   </td><td class="markdownTableBodyNone">Con el JSON original, la opción 6 recorre Fast, Safe y Precise    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">RF4   </td><td class="markdownTableBodyNone">Integrar Java y Scala   </td><td class="markdownTableBodyNone">El tercer caso genera frecuencias desde PreciseProcessor.scala    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">RF5   </td><td class="markdownTableBodyNone">Registrar decisiones   </td><td class="markdownTableBodyNone">Cada éxito guarda el tamaño, la latencia previa, el motivo, el tiempo actual y el resultado    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">RF6   </td><td class="markdownTableBodyNone">Consultar, editar y borrar   </td><td class="markdownTableBodyNone">Una nota persiste al reiniciar y se puede eliminar el registro previa confirmación    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">RNF1   </td><td class="markdownTableBodyNone">Reproducibilidad   </td><td class="markdownTableBodyNone">El Wrapper fija Maven 3.9.9 y ambos lenguajes producen bytecode 65    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">RNF2   </td><td class="markdownTableBodyNone">Extensibilidad   </td><td class="markdownTableBodyNone">Se puede sustituir una clase en JSON por otra compatible con el mismo ID    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">RNF3   </td><td class="markdownTableBodyNone">Tratamiento de errores   </td><td class="markdownTableBodyNone">Se rechazan clases incompatibles o duplicadas y el éxito se imprime tras el INSERT   </td></tr>
+</table>
+<h1><a class="anchor" id="autotoc_md3"></a>
+Modelo de objetos</h1>
+<p><img src="diagrams/clases.svg" alt="Clases principales" style="pointer-events: none;" class="inline"/></p>
+<p>La punta triangular continua representa herencia y la discontinua, realización de interfaz. El rombo negro indica composición. El monitor posee tres reglas privadas y recibe un gestor que puede compartir con otro monitor. Main coordina la sesión y el repositorio. El método final de BaseProcessor reúne los conteos comunes y llama al método protegido de la subclase. Scala implementa directamente DocumentProcessor. El método execute devuelve Result de Analisis en todos los casos.</p>
+<h1><a class="anchor" id="autotoc_md4"></a>
+Dependencias de compilación</h1>
+<p><img src="diagrams/componentes.svg" alt="Módulos" style="pointer-events: none;" class="inline"/></p>
+<p>Las flechas van del consumidor a la dependencia. El núcleo importa el contrato y objetos del dominio. Los nombres concretos llegan al gestor desde el JSON. Reflection busca las clases en el classpath, valida su tipo antes de construirlas y comprueba la unicidad de cada ID. La aplicación falla al inicio si falta una estrategia requerida. Agregar un ID con una política nueva requiere modificar las reglas.</p>
+<h1><a class="anchor" id="autotoc_md5"></a>
+Secuencia de una petición</h1>
+<div class="fragment"><div class="line">sequenceDiagram</div>
+<div class="line">    actor U as Usuario</div>
+<div class="line">    participant M as Main</div>
+<div class="line">    participant A as AdaptiveMonitor</div>
+<div class="line">    participant G as PluginManager</div>
+<div class="line">    participant P as DocumentProcessor</div>
+<div class="line">    U-&gt;&gt;M: Texto o ruta TXT</div>
+<div class="line">    M-&gt;&gt;A: procesar(documento)</div>
+<div class="line">    A-&gt;&gt;A: Medir bytes y consultar tiempo anterior</div>
+<div class="line">    A-&gt;&gt;G: obtener(id, contexto)</div>
+<div class="line">    G-&gt;&gt;P: supports(contexto)</div>
+<div class="line">    P--&gt;&gt;G: compatible</div>
+<div class="line">    G--&gt;&gt;A: instancia</div>
+<div class="line">    A-&gt;&gt;P: execute(documento)</div>
+<div class="line">    P--&gt;&gt;A: Result de Analisis</div>
+<div class="line">    A-&gt;&gt;A: Actualizar tiempo</div>
+<div class="line">    A--&gt;&gt;M: Registro</div>
+<div class="line">    M-&gt;&gt;M: Guardar mediante JDBC</div>
+<div class="line">    M--&gt;&gt;U: ID, motivo y resultado</div>
+</div><!-- fragment --><h1><a class="anchor" id="autotoc_md6"></a>
+Política y métricas</h1>
+<p>Se mide el texto en bytes UTF-8. El tiempo abarca exclusivamente execute con reloj monotónico y se trunca a milisegundos. La primera lectura previa vale cero. Con el JSON original se aplica primero el límite inclusivo de 102400 bytes (100 KiB). Si no se alcanza, una duración previa estrictamente mayor de 500 ms implica Safe. Los demás casos usan Fast. Así, 500 ms da Fast en una entrada pequeña y 501 ms da Safe. En caso de coincidencia gana el tamaño.</p>
+<p>Fast cuenta palabras separadas por espacios en blanco y puntos de código. Safe añade una inspección de controles que no son espacios en blanco. Es una comprobación de calidad textual, sin garantía de acelerar la sesión. Precise agrupa tokens en minúsculas conservando puntuación, resuelve empates por orden léxico y limita a 48 unidades UTF-16 la palabra mostrada. Scala utiliza una colección Java convertida mediante CollectionConverters. La semántica es estadística y no lingüística.</p>
+<h1><a class="anchor" id="autotoc_md7"></a>
+Persistencia y límites</h1>
+<p><img src="diagrams/persistencia.svg" alt="JDBC y tabla única" style="pointer-events: none;" class="inline"/></p>
+<p>Cada fila de historial representa una ejecución independiente. Las notas son editables y las métricas no se reescriben. El monitor conserva su estado en memoria durante la sesión. Al reiniciar se conserva la tabla, pero la latencia empieza en cero. Los nombres, notas y palabras del resumen podrían contener datos personales. La carpeta data está excluida del control de versiones.</p>
+<p>El sistema carga el texto completo, no analiza Word, PDF ni imágenes. Los tiempos de DEMO son simulados y los nombres DEMO- los distinguen. El modo normal usa System.nanoTime. No se han efectuado pruebas de rendimiento comparativas. </p>
+</div></div><!-- PageDoc -->
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Generado por&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

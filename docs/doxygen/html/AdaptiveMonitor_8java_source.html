@@ -1,0 +1,158 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Procesador adaptativo de documentos: Archivo de código fuente adaptive-core/src/main/java/pe/utp/AdaptiveMonitor.java</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Procesador adaptativo de documentos
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Buscar');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function() { init_codefold(0); });
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_10693d41eb41c7a3ccbaf3a6db5d40ff.html">adaptive-core</a></li><li class="navelem"><a class="el" href="dir_14366cf9d2fea28f2f643a75eec9e1fd.html">src</a></li><li class="navelem"><a class="el" href="dir_4506b02827a962afe2a5b93eea3da95b.html">main</a></li><li class="navelem"><a class="el" href="dir_27dbfb4fece2dd7205f39582af63e0a6.html">java</a></li><li class="navelem"><a class="el" href="dir_e4836372c87e655e60fa651ccf0f3efd.html">pe</a></li><li class="navelem"><a class="el" href="dir_3b9f7e201b398953c573e601f4326571.html">utp</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle"><div class="title">AdaptiveMonitor.java</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="AdaptiveMonitor_8java.html">Ir a la documentación de este archivo.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="keyword">package </span>pe.utp;</div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="keyword">import</span> java.util.*;</div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="keyword">import</span> java.util.function.*;</div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="keyword">import</span> java.time.Instant;</div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span> </div>
+<div class="foldopen" id="foldopen00008" data-start="{" data-end="};">
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno"><a class="line" href="classpe_1_1utp_1_1AdaptiveMonitor.html">    8</a></span><span class="keyword">public</span> <span class="keyword">final</span> <span class="keyword">class </span><a class="code hl_class" href="classpe_1_1utp_1_1AdaptiveMonitor.html">AdaptiveMonitor</a> {</div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno"><a class="line" href="classpe_1_1utp_1_1AdaptiveMonitor.html#a7ac21d6f5ea9270f94f6e761f15c8492">    9</a></span>    <span class="keyword">private</span> record <a class="code hl_function" href="classpe_1_1utp_1_1AdaptiveMonitor.html#a7ac21d6f5ea9270f94f6e761f15c8492">Regla</a>(Predicate&lt;Context&gt; aplica, String <span class="keywordtype">id</span>, String motivo) {}</div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno"><a class="line" href="classpe_1_1utp_1_1AdaptiveMonitor.html#a34daf8198b49a21be9eba713e4fe6183">   10</a></span>    <span class="keyword">private</span> <span class="keyword">final</span> List&lt;Regla&gt; <a class="code hl_variable" href="classpe_1_1utp_1_1AdaptiveMonitor.html#a34daf8198b49a21be9eba713e4fe6183">reglas</a> = List.of(</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span>        <span class="keyword">new</span> <a class="code hl_function" href="classpe_1_1utp_1_1AdaptiveMonitor.html#a7ac21d6f5ea9270f94f6e761f15c8492">Regla</a>(Context::grande,<span class="stringliteral">&quot;Precise&quot;</span>,<span class="stringliteral">&quot;Tamaño igual o superior al límite&quot;</span>),</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>        <span class="keyword">new</span> <a class="code hl_function" href="classpe_1_1utp_1_1AdaptiveMonitor.html#a7ac21d6f5ea9270f94f6e761f15c8492">Regla</a>(Context::lento,<span class="stringliteral">&quot;Safe&quot;</span>,<span class="stringliteral">&quot;Latencia anterior superior al límite&quot;</span>),</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>        <span class="keyword">new</span> <a class="code hl_function" href="classpe_1_1utp_1_1AdaptiveMonitor.html#a7ac21d6f5ea9270f94f6e761f15c8492">Regla</a>(c -&gt; <span class="keyword">true</span>,<span class="stringliteral">&quot;Fast&quot;</span>,<span class="stringliteral">&quot;Tamaño y latencia normales&quot;</span>));</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno"><a class="line" href="classpe_1_1utp_1_1AdaptiveMonitor.html#a11ef645b2d6c3d247e946301b3eaaf1c">   14</a></span>    <span class="keyword">private</span> <span class="keyword">final</span> <a class="code hl_class" href="classpe_1_1utp_1_1PluginManager.html">PluginManager</a> <a class="code hl_variable" href="classpe_1_1utp_1_1AdaptiveMonitor.html#a11ef645b2d6c3d247e946301b3eaaf1c">gestor</a>;</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno"><a class="line" href="classpe_1_1utp_1_1AdaptiveMonitor.html#a1af770f4f5bb20e1bdcb3f53166e7c95">   15</a></span>    <span class="keyword">private</span> <span class="keyword">final</span> <span class="keywordtype">int</span> <a class="code hl_variable" href="classpe_1_1utp_1_1AdaptiveMonitor.html#a1af770f4f5bb20e1bdcb3f53166e7c95">bytes</a>;</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno"><a class="line" href="classpe_1_1utp_1_1AdaptiveMonitor.html#a48a7260ce9570343601586706e8ee2a8">   16</a></span>    <span class="keyword">private</span> <span class="keyword">final</span> <span class="keywordtype">long</span> <a class="code hl_variable" href="classpe_1_1utp_1_1AdaptiveMonitor.html#a48a7260ce9570343601586706e8ee2a8">ms</a>;</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="classpe_1_1utp_1_1AdaptiveMonitor.html#a2b7ac3d3b3e14d03ed15fb263b2b27cc">   17</a></span>    <span class="keyword">private</span> <span class="keyword">final</span> LongSupplier <a class="code hl_variable" href="classpe_1_1utp_1_1AdaptiveMonitor.html#a2b7ac3d3b3e14d03ed15fb263b2b27cc">reloj</a>;</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="classpe_1_1utp_1_1AdaptiveMonitor.html#ac8addbf78ec17f89ff8b6f8efaaff8be">   18</a></span>    <span class="keyword">private</span> <span class="keywordtype">long</span> <a class="code hl_variable" href="classpe_1_1utp_1_1AdaptiveMonitor.html#ac8addbf78ec17f89ff8b6f8efaaff8be">anterior</a>;</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
+<div class="foldopen" id="foldopen00020" data-start="{" data-end="}">
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="classpe_1_1utp_1_1AdaptiveMonitor.html#a536605c290842eac92a4967bae86e9b5">   20</a></span>    <span class="keyword">public</span> <a class="code hl_function" href="classpe_1_1utp_1_1AdaptiveMonitor.html#a536605c290842eac92a4967bae86e9b5">AdaptiveMonitor</a>(<a class="code hl_class" href="classpe_1_1utp_1_1PluginManager.html">PluginManager</a> <a class="code hl_variable" href="classpe_1_1utp_1_1AdaptiveMonitor.html#a11ef645b2d6c3d247e946301b3eaaf1c">gestor</a>, <span class="keywordtype">int</span> <a class="code hl_variable" href="classpe_1_1utp_1_1AdaptiveMonitor.html#a1af770f4f5bb20e1bdcb3f53166e7c95">bytes</a>, <span class="keywordtype">long</span> <a class="code hl_variable" href="classpe_1_1utp_1_1AdaptiveMonitor.html#a48a7260ce9570343601586706e8ee2a8">ms</a>) {</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>        <span class="keyword">this</span>(<a class="code hl_variable" href="classpe_1_1utp_1_1AdaptiveMonitor.html#a11ef645b2d6c3d247e946301b3eaaf1c">gestor</a>, <a class="code hl_variable" href="classpe_1_1utp_1_1AdaptiveMonitor.html#a1af770f4f5bb20e1bdcb3f53166e7c95">bytes</a>, <a class="code hl_variable" href="classpe_1_1utp_1_1AdaptiveMonitor.html#a48a7260ce9570343601586706e8ee2a8">ms</a>, System::nanoTime);</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    }</div>
+</div>
+<div class="foldopen" id="foldopen00024" data-start="{" data-end="}">
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="classpe_1_1utp_1_1AdaptiveMonitor.html#aecb429805cd37c8422722b5c03b365e1">   24</a></span>    <span class="keyword">public</span> <a class="code hl_function" href="classpe_1_1utp_1_1AdaptiveMonitor.html#aecb429805cd37c8422722b5c03b365e1">AdaptiveMonitor</a>(<a class="code hl_class" href="classpe_1_1utp_1_1PluginManager.html">PluginManager</a> <a class="code hl_variable" href="classpe_1_1utp_1_1AdaptiveMonitor.html#a11ef645b2d6c3d247e946301b3eaaf1c">gestor</a>, <span class="keywordtype">int</span> <a class="code hl_variable" href="classpe_1_1utp_1_1AdaptiveMonitor.html#a1af770f4f5bb20e1bdcb3f53166e7c95">bytes</a>, <span class="keywordtype">long</span> <a class="code hl_variable" href="classpe_1_1utp_1_1AdaptiveMonitor.html#a48a7260ce9570343601586706e8ee2a8">ms</a>, LongSupplier <a class="code hl_variable" href="classpe_1_1utp_1_1AdaptiveMonitor.html#a2b7ac3d3b3e14d03ed15fb263b2b27cc">reloj</a>) {</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="classpe_1_1utp_1_1AdaptiveMonitor.html#a1af770f4f5bb20e1bdcb3f53166e7c95">bytes</a> &lt;= 0 || <a class="code hl_variable" href="classpe_1_1utp_1_1AdaptiveMonitor.html#a48a7260ce9570343601586706e8ee2a8">ms</a> &lt;= 0) <span class="keywordflow">throw</span> <span class="keyword">new</span> IllegalArgumentException(<span class="stringliteral">&quot;Umbrales positivos requeridos&quot;</span>);</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>        this.gestor = <a class="code hl_variable" href="classpe_1_1utp_1_1AdaptiveMonitor.html#a11ef645b2d6c3d247e946301b3eaaf1c">gestor</a>;</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>        this.bytes = <a class="code hl_variable" href="classpe_1_1utp_1_1AdaptiveMonitor.html#a1af770f4f5bb20e1bdcb3f53166e7c95">bytes</a>;</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>        this.ms = <a class="code hl_variable" href="classpe_1_1utp_1_1AdaptiveMonitor.html#a48a7260ce9570343601586706e8ee2a8">ms</a>;</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>        this.reloj = <a class="code hl_variable" href="classpe_1_1utp_1_1AdaptiveMonitor.html#a2b7ac3d3b3e14d03ed15fb263b2b27cc">reloj</a>;</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    }</div>
+</div>
+<div class="foldopen" id="foldopen00031" data-start="{" data-end="}">
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="classpe_1_1utp_1_1AdaptiveMonitor.html#a919656c724c1a047ad53f46da6b59137">   31</a></span>    <span class="keyword">public</span> <a class="code hl_function" href="namespacepe_1_1utp.html#aeb4e0caee036309d806b5d7225aa87b6">Registro</a> <a class="code hl_function" href="classpe_1_1utp_1_1AdaptiveMonitor.html#a919656c724c1a047ad53f46da6b59137">procesar</a>(<a class="code hl_function" href="namespacepe_1_1utp.html#ae80a3bd560e72516dc99b00ed2a995a5">Documento</a> d) {</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>        <a class="code hl_function" href="namespacepe_1_1utp.html#afc5f2b17a3ec50eceb9e49e0219155a4">Context</a> c = <span class="keyword">new</span> <a class="code hl_function" href="namespacepe_1_1utp.html#afc5f2b17a3ec50eceb9e49e0219155a4">Context</a>(d.bytes(), <a class="code hl_variable" href="classpe_1_1utp_1_1AdaptiveMonitor.html#ac8addbf78ec17f89ff8b6f8efaaff8be">anterior</a>, <a class="code hl_variable" href="classpe_1_1utp_1_1AdaptiveMonitor.html#a1af770f4f5bb20e1bdcb3f53166e7c95">bytes</a>, <a class="code hl_variable" href="classpe_1_1utp_1_1AdaptiveMonitor.html#a48a7260ce9570343601586706e8ee2a8">ms</a>);</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>        <a class="code hl_function" href="classpe_1_1utp_1_1AdaptiveMonitor.html#a7ac21d6f5ea9270f94f6e761f15c8492">Regla</a> r = <a class="code hl_variable" href="classpe_1_1utp_1_1AdaptiveMonitor.html#a34daf8198b49a21be9eba713e4fe6183">reglas</a>.stream().filter(x -&gt; x.aplica().test(c)).findFirst().orElseThrow();</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>        <a class="code hl_interface" href="interfacepe_1_1utp_1_1DocumentProcessor.html">DocumentProcessor</a> p = <a class="code hl_variable" href="classpe_1_1utp_1_1AdaptiveMonitor.html#a11ef645b2d6c3d247e946301b3eaaf1c">gestor</a>.<a class="code hl_function" href="classpe_1_1utp_1_1PluginManager.html#a5ebf794588b17c3250cc000e0924fd17">obtener</a>(r.id(), c);</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>        <span class="keywordtype">long</span> inicio = <a class="code hl_variable" href="classpe_1_1utp_1_1AdaptiveMonitor.html#a2b7ac3d3b3e14d03ed15fb263b2b27cc">reloj</a>.getAsLong();</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>        <a class="code hl_function" href="namespacepe_1_1utp.html#ac3e9c678a83099fe616d83c2285b104e">Analisis</a> a = p.<a class="code hl_function" href="interfacepe_1_1utp_1_1Strategy.html#a9f544a177855140c68237bb2c180f927">execute</a>(d).valor();</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>        <a class="code hl_variable" href="classpe_1_1utp_1_1AdaptiveMonitor.html#ac8addbf78ec17f89ff8b6f8efaaff8be">anterior</a> = (<a class="code hl_variable" href="classpe_1_1utp_1_1AdaptiveMonitor.html#a2b7ac3d3b3e14d03ed15fb263b2b27cc">reloj</a>.getAsLong() - inicio) / 1_000_000;</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>        String salida = <span class="stringliteral">&quot;Caracteres = &quot;</span> + a.caracteres() + <span class="stringliteral">&quot;, palabras = &quot;</span> + a.palabras() + <span class="stringliteral">&quot;. &quot;</span> + a.detalle();</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>        <span class="keywordflow">return</span> <span class="keyword">new</span> <a class="code hl_function" href="namespacepe_1_1utp.html#aeb4e0caee036309d806b5d7225aa87b6">Registro</a>(0, Instant.now().toString(), d.nombre(), c.bytes(), c.latenciaMs(),</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>                            p.<a class="code hl_function" href="interfacepe_1_1utp_1_1Strategy.html#a1311a8a9731bf858c6ca9d77195ce4db">id</a>(), r.motivo(), <a class="code hl_variable" href="classpe_1_1utp_1_1AdaptiveMonitor.html#ac8addbf78ec17f89ff8b6f8efaaff8be">anterior</a>, salida, <span class="stringliteral">&quot;&quot;</span>);</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    }</div>
+</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>}</div>
+</div>
+<div class="ttc" id="aclasspe_1_1utp_1_1AdaptiveMonitor_html"><div class="ttname"><a href="classpe_1_1utp_1_1AdaptiveMonitor.html">pe.utp.AdaptiveMonitor</a></div><div class="ttdef"><b>Definition</b> <a href="AdaptiveMonitor_8java_source.html#l00008">AdaptiveMonitor.java:8</a></div></div>
+<div class="ttc" id="aclasspe_1_1utp_1_1AdaptiveMonitor_html_a11ef645b2d6c3d247e946301b3eaaf1c"><div class="ttname"><a href="classpe_1_1utp_1_1AdaptiveMonitor.html#a11ef645b2d6c3d247e946301b3eaaf1c">pe.utp.AdaptiveMonitor.gestor</a></div><div class="ttdeci">final PluginManager gestor</div><div class="ttdef"><b>Definition</b> <a href="AdaptiveMonitor_8java_source.html#l00014">AdaptiveMonitor.java:14</a></div></div>
+<div class="ttc" id="aclasspe_1_1utp_1_1AdaptiveMonitor_html_a1af770f4f5bb20e1bdcb3f53166e7c95"><div class="ttname"><a href="classpe_1_1utp_1_1AdaptiveMonitor.html#a1af770f4f5bb20e1bdcb3f53166e7c95">pe.utp.AdaptiveMonitor.bytes</a></div><div class="ttdeci">final int bytes</div><div class="ttdef"><b>Definition</b> <a href="AdaptiveMonitor_8java_source.html#l00015">AdaptiveMonitor.java:15</a></div></div>
+<div class="ttc" id="aclasspe_1_1utp_1_1AdaptiveMonitor_html_a2b7ac3d3b3e14d03ed15fb263b2b27cc"><div class="ttname"><a href="classpe_1_1utp_1_1AdaptiveMonitor.html#a2b7ac3d3b3e14d03ed15fb263b2b27cc">pe.utp.AdaptiveMonitor.reloj</a></div><div class="ttdeci">final LongSupplier reloj</div><div class="ttdef"><b>Definition</b> <a href="AdaptiveMonitor_8java_source.html#l00017">AdaptiveMonitor.java:17</a></div></div>
+<div class="ttc" id="aclasspe_1_1utp_1_1AdaptiveMonitor_html_a34daf8198b49a21be9eba713e4fe6183"><div class="ttname"><a href="classpe_1_1utp_1_1AdaptiveMonitor.html#a34daf8198b49a21be9eba713e4fe6183">pe.utp.AdaptiveMonitor.reglas</a></div><div class="ttdeci">final List&lt; Regla &gt; reglas</div><div class="ttdef"><b>Definition</b> <a href="AdaptiveMonitor_8java_source.html#l00010">AdaptiveMonitor.java:10</a></div></div>
+<div class="ttc" id="aclasspe_1_1utp_1_1AdaptiveMonitor_html_a48a7260ce9570343601586706e8ee2a8"><div class="ttname"><a href="classpe_1_1utp_1_1AdaptiveMonitor.html#a48a7260ce9570343601586706e8ee2a8">pe.utp.AdaptiveMonitor.ms</a></div><div class="ttdeci">final long ms</div><div class="ttdef"><b>Definition</b> <a href="AdaptiveMonitor_8java_source.html#l00016">AdaptiveMonitor.java:16</a></div></div>
+<div class="ttc" id="aclasspe_1_1utp_1_1AdaptiveMonitor_html_a536605c290842eac92a4967bae86e9b5"><div class="ttname"><a href="classpe_1_1utp_1_1AdaptiveMonitor.html#a536605c290842eac92a4967bae86e9b5">pe.utp.AdaptiveMonitor.AdaptiveMonitor</a></div><div class="ttdeci">AdaptiveMonitor(PluginManager gestor, int bytes, long ms)</div><div class="ttdef"><b>Definition</b> <a href="AdaptiveMonitor_8java_source.html#l00020">AdaptiveMonitor.java:20</a></div></div>
+<div class="ttc" id="aclasspe_1_1utp_1_1AdaptiveMonitor_html_a7ac21d6f5ea9270f94f6e761f15c8492"><div class="ttname"><a href="classpe_1_1utp_1_1AdaptiveMonitor.html#a7ac21d6f5ea9270f94f6e761f15c8492">pe.utp.AdaptiveMonitor.Regla</a></div><div class="ttdeci">record Regla(Predicate&lt; Context &gt; aplica, String id, String motivo)</div><div class="ttdef"><b>Definition</b> <a href="AdaptiveMonitor_8java_source.html#l00009">AdaptiveMonitor.java:9</a></div></div>
+<div class="ttc" id="aclasspe_1_1utp_1_1AdaptiveMonitor_html_a919656c724c1a047ad53f46da6b59137"><div class="ttname"><a href="classpe_1_1utp_1_1AdaptiveMonitor.html#a919656c724c1a047ad53f46da6b59137">pe.utp.AdaptiveMonitor.procesar</a></div><div class="ttdeci">Registro procesar(Documento d)</div><div class="ttdef"><b>Definition</b> <a href="AdaptiveMonitor_8java_source.html#l00031">AdaptiveMonitor.java:31</a></div></div>
+<div class="ttc" id="aclasspe_1_1utp_1_1AdaptiveMonitor_html_ac8addbf78ec17f89ff8b6f8efaaff8be"><div class="ttname"><a href="classpe_1_1utp_1_1AdaptiveMonitor.html#ac8addbf78ec17f89ff8b6f8efaaff8be">pe.utp.AdaptiveMonitor.anterior</a></div><div class="ttdeci">long anterior</div><div class="ttdef"><b>Definition</b> <a href="AdaptiveMonitor_8java_source.html#l00018">AdaptiveMonitor.java:18</a></div></div>
+<div class="ttc" id="aclasspe_1_1utp_1_1AdaptiveMonitor_html_aecb429805cd37c8422722b5c03b365e1"><div class="ttname"><a href="classpe_1_1utp_1_1AdaptiveMonitor.html#aecb429805cd37c8422722b5c03b365e1">pe.utp.AdaptiveMonitor.AdaptiveMonitor</a></div><div class="ttdeci">AdaptiveMonitor(PluginManager gestor, int bytes, long ms, LongSupplier reloj)</div><div class="ttdef"><b>Definition</b> <a href="AdaptiveMonitor_8java_source.html#l00024">AdaptiveMonitor.java:24</a></div></div>
+<div class="ttc" id="aclasspe_1_1utp_1_1PluginManager_html"><div class="ttname"><a href="classpe_1_1utp_1_1PluginManager.html">pe.utp.PluginManager</a></div><div class="ttdef"><b>Definition</b> <a href="PluginManager_8java_source.html#l00006">PluginManager.java:6</a></div></div>
+<div class="ttc" id="aclasspe_1_1utp_1_1PluginManager_html_a5ebf794588b17c3250cc000e0924fd17"><div class="ttname"><a href="classpe_1_1utp_1_1PluginManager.html#a5ebf794588b17c3250cc000e0924fd17">pe.utp.PluginManager.obtener</a></div><div class="ttdeci">DocumentProcessor obtener(String id, Context c)</div><div class="ttdef"><b>Definition</b> <a href="PluginManager_8java_source.html#l00023">PluginManager.java:23</a></div></div>
+<div class="ttc" id="ainterfacepe_1_1utp_1_1DocumentProcessor_html"><div class="ttname"><a href="interfacepe_1_1utp_1_1DocumentProcessor.html">pe.utp.DocumentProcessor</a></div><div class="ttdef"><b>Definition</b> <a href="DocumentProcessor_8java_source.html#l00004">DocumentProcessor.java:4</a></div></div>
+<div class="ttc" id="ainterfacepe_1_1utp_1_1Strategy_html_a1311a8a9731bf858c6ca9d77195ce4db"><div class="ttname"><a href="interfacepe_1_1utp_1_1Strategy.html#a1311a8a9731bf858c6ca9d77195ce4db">pe.utp.Strategy.id</a></div><div class="ttdeci">String id()</div></div>
+<div class="ttc" id="ainterfacepe_1_1utp_1_1Strategy_html_a9f544a177855140c68237bb2c180f927"><div class="ttname"><a href="interfacepe_1_1utp_1_1Strategy.html#a9f544a177855140c68237bb2c180f927">pe.utp.Strategy.execute</a></div><div class="ttdeci">Result&lt; O &gt; execute(I input)</div></div>
+<div class="ttc" id="anamespacepe_1_1utp_html_ac3e9c678a83099fe616d83c2285b104e"><div class="ttname"><a href="namespacepe_1_1utp.html#ac3e9c678a83099fe616d83c2285b104e">pe.utp.Analisis</a></div><div class="ttdeci">record Analisis(int caracteres, int palabras, String detalle)</div><div class="ttdef"><b>Definition</b> <a href="Analisis_8java_source.html#l00004">Analisis.java:4</a></div></div>
+<div class="ttc" id="anamespacepe_1_1utp_html_ae80a3bd560e72516dc99b00ed2a995a5"><div class="ttname"><a href="namespacepe_1_1utp.html#ae80a3bd560e72516dc99b00ed2a995a5">pe.utp.Documento</a></div><div class="ttdeci">record Documento(String nombre, String texto)</div><div class="ttdef"><b>Definition</b> <a href="Documento_8java_source.html#l00007">Documento.java:7</a></div></div>
+<div class="ttc" id="anamespacepe_1_1utp_html_aeb4e0caee036309d806b5d7225aa87b6"><div class="ttname"><a href="namespacepe_1_1utp.html#aeb4e0caee036309d806b5d7225aa87b6">pe.utp.Registro</a></div><div class="ttdeci">record Registro(long id, String fecha, String nombre, int bytes, long previa, String plugin, String motivo, long tiempo, String resultado, String nota)</div><div class="ttdef"><b>Definition</b> <a href="Registro_8java_source.html#l00004">Registro.java:4</a></div></div>
+<div class="ttc" id="anamespacepe_1_1utp_html_afc5f2b17a3ec50eceb9e49e0219155a4"><div class="ttname"><a href="namespacepe_1_1utp.html#afc5f2b17a3ec50eceb9e49e0219155a4">pe.utp.Context</a></div><div class="ttdeci">record Context(int bytes, long latenciaMs, int limiteBytes, long limiteMs)</div><div class="ttdef"><b>Definition</b> <a href="Context_8java_source.html#l00004">Context.java:4</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Generado por&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

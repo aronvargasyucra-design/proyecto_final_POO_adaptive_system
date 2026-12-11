@@ -1,0 +1,19 @@
+name: Verificación Java y Scala
+on: [push, pull_request]
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - run: ./mvnw -B clean verify
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resultados
+          path: |
+            launcher/target/site/jacoco-aggregate
+            launcher/target/surefire-reports/*.txt

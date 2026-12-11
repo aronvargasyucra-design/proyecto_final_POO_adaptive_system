@@ -1,0 +1,16 @@
+PROJECT_NAME = "Procesador adaptativo de documentos"
+OUTPUT_DIRECTORY = docs/doxygen
+OUTPUT_LANGUAGE = Spanish
+INPUT = domain/src/main plugin-api/src/main adaptive-core/src/main plugins-java/src/main persistence/src/main launcher/src/main docs/architecture.md
+FILE_PATTERNS = *.java *.md
+USE_MDFILE_AS_MAINPAGE = docs/architecture.md
+RECURSIVE = YES
+OPTIMIZE_OUTPUT_JAVA = YES
+EXTRACT_ALL = YES
+EXTRACT_PRIVATE = YES
+SOURCE_BROWSER = YES
+GENERATE_HTML = YES
+GENERATE_LATEX = NO
+HAVE_DOT = YES
+DOT_IMAGE_FORMAT = svg
+QUIET = YES

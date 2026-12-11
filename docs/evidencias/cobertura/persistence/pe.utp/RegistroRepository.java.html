@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../../jacoco-resources/report.gif" type="image/gif"/><title>RegistroRepository.java</title><link rel="stylesheet" href="../../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../../index.html" class="el_report">launcher</a> &gt; <a href="../index.html" class="el_bundle">persistence</a> &gt; <a href="index.source.html" class="el_package">pe.utp</a> &gt; <span class="el_source">RegistroRepository.java</span></div><h1>RegistroRepository.java</h1><pre class="source lang-java linenums">package pe.utp;
+
+import java.nio.file.*;
+import java.sql.*;
+import java.util.*;
+import java.io.IOException;
+
+/** Una conexión por sesión. Las sentencias parametrizadas separan valores y SQL. */
+public final class RegistroRepository implements Repository&lt;Registro,Long&gt;, AutoCloseable {
+    private final Connection db;
+<span class="fc" id="L11">    public RegistroRepository(String url, Path schema) throws SQLException, IOException {</span>
+<span class="fc" id="L12">        String sql = Files.readString(schema);</span>
+<span class="fc" id="L13">        db = DriverManager.getConnection(url, System.getenv().getOrDefault(&quot;DOC_USER&quot;,&quot;sa&quot;),</span>
+<span class="fc" id="L14">            System.getenv().getOrDefault(&quot;DOC_PASSWORD&quot;,&quot;&quot;));</span>
+<span class="fc" id="L15">        try (var st = db.createStatement()) { st.execute(sql); }</span>
+<span class="pc" id="L16">        catch (SQLException e) { db.close(); throw e; }</span>
+<span class="fc" id="L17">    }</span>
+    public Long guardar(Registro r) throws SQLException {
+<span class="fc" id="L19">        String sql = &quot;INSERT INTO historial(fecha,nombre,bytes_doc,anterior,plugin,motivo,tiempo,resultado,nota) VALUES(?,?,?,?,?,?,?,?,?)&quot;;</span>
+<span class="fc" id="L20">        try (var st = db.prepareStatement(sql,Statement.RETURN_GENERATED_KEYS)) {</span>
+<span class="fc" id="L21">            st.setString(1,r.fecha());</span>
+<span class="fc" id="L22">            st.setString(2,r.nombre());</span>
+<span class="fc" id="L23">            st.setInt(3,r.bytes());</span>
+<span class="fc" id="L24">            st.setLong(4,r.previa());</span>
+<span class="fc" id="L25">            st.setString(5,r.plugin());</span>
+<span class="fc" id="L26">            st.setString(6,r.motivo());</span>
+<span class="fc" id="L27">            st.setLong(7,r.tiempo());</span>
+<span class="fc" id="L28">            st.setString(8,r.resultado());</span>
+<span class="fc" id="L29">            st.setString(9,r.nota());</span>
+<span class="fc" id="L30">            st.executeUpdate();</span>
+<span class="fc" id="L31">            try (var rs = st.getGeneratedKeys()) {</span>
+<span class="pc bpc" id="L32" title="1 of 2 branches missed.">                if (!rs.next()) throw new SQLException(&quot;Falta el ID generado&quot;);</span>
+<span class="fc" id="L33">                return rs.getLong(1);</span>
+            }
+        }
+    }
+    public List&lt;Registro&gt; listar() throws SQLException {
+<span class="fc" id="L38">        List&lt;Registro&gt; registros = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L39">        try (var st = db.createStatement(); var r = st.executeQuery(&quot;SELECT * FROM historial ORDER BY id DESC&quot;)) {</span>
+<span class="fc bfc" id="L40" title="All 2 branches covered.">            while (r.next()) registros.add(new Registro(r.getLong(&quot;id&quot;),r.getString(&quot;fecha&quot;),</span>
+<span class="fc" id="L41">                r.getString(&quot;nombre&quot;),r.getInt(&quot;bytes_doc&quot;),r.getLong(&quot;anterior&quot;),r.getString(&quot;plugin&quot;),</span>
+<span class="fc" id="L42">                r.getString(&quot;motivo&quot;),r.getLong(&quot;tiempo&quot;),r.getString(&quot;resultado&quot;),r.getString(&quot;nota&quot;)));</span>
+        }
+<span class="fc" id="L44">        return registros;</span>
+    }
+    public boolean anotar(Long id, String nota) throws SQLException {
+<span class="fc" id="L47">        try (var st = db.prepareStatement(&quot;UPDATE historial SET nota=? WHERE id=?&quot;)) {</span>
+<span class="fc" id="L48">            st.setString(1,nota);</span>
+<span class="fc" id="L49">            st.setLong(2,id);</span>
+<span class="fc bfc" id="L50" title="All 2 branches covered.">            return st.executeUpdate()==1;</span>
+        }
+    }
+    public boolean eliminar(Long id) throws SQLException {
+<span class="fc" id="L54">        try (var st = db.prepareStatement(&quot;DELETE FROM historial WHERE id=?&quot;)) {</span>
+<span class="fc" id="L55">            st.setLong(1,id);</span>
+<span class="fc bfc" id="L56" title="All 2 branches covered.">            return st.executeUpdate()==1;</span>
+        }
+    }
+<span class="fc" id="L59">    public void close() throws SQLException { db.close(); }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Procesador adaptativo de documentos: Archivo de código fuente adaptive-core/src/main/java/pe/utp/PluginManager.java</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Procesador adaptativo de documentos
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Buscar');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function() { init_codefold(0); });
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_10693d41eb41c7a3ccbaf3a6db5d40ff.html">adaptive-core</a></li><li class="navelem"><a class="el" href="dir_14366cf9d2fea28f2f643a75eec9e1fd.html">src</a></li><li class="navelem"><a class="el" href="dir_4506b02827a962afe2a5b93eea3da95b.html">main</a></li><li class="navelem"><a class="el" href="dir_27dbfb4fece2dd7205f39582af63e0a6.html">java</a></li><li class="navelem"><a class="el" href="dir_e4836372c87e655e60fa651ccf0f3efd.html">pe</a></li><li class="navelem"><a class="el" href="dir_3b9f7e201b398953c573e601f4326571.html">utp</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle"><div class="title">PluginManager.java</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="PluginManager_8java.html">Ir a la documentación de este archivo.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="keyword">package </span>pe.utp;</div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="keyword">import</span> java.util.*;</div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span> </div>
+<div class="foldopen" id="foldopen00006" data-start="{" data-end="};">
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno"><a class="line" href="classpe_1_1utp_1_1PluginManager.html">    6</a></span><span class="keyword">public</span> <span class="keyword">final</span> <span class="keyword">class </span><a class="code hl_class" href="classpe_1_1utp_1_1PluginManager.html">PluginManager</a> {</div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno"><a class="line" href="classpe_1_1utp_1_1PluginManager.html#a7055587266d0fad19400895456b0a029">    7</a></span>    <span class="keyword">private</span> <span class="keyword">final</span> Map&lt;String,DocumentProcessor&gt; <a class="code hl_variable" href="classpe_1_1utp_1_1PluginManager.html#a7055587266d0fad19400895456b0a029">plugins</a> = <span class="keyword">new</span> LinkedHashMap&lt;&gt;();</div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
+<div class="foldopen" id="foldopen00009" data-start="{" data-end="}">
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno"><a class="line" href="classpe_1_1utp_1_1PluginManager.html#a1806e4a236472fe861cfff9321075173">    9</a></span>    <span class="keyword">public</span> <a class="code hl_function" href="classpe_1_1utp_1_1PluginManager.html#a1806e4a236472fe861cfff9321075173">PluginManager</a>(List&lt;String&gt; nombres) {</div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span>        <span class="keywordflow">for</span> (String nombre : nombres) {</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span>            <span class="keywordflow">if</span> (!nombre.startsWith(<span class="stringliteral">&quot;pe.utp.&quot;</span>)) <span class="keywordflow">throw</span> <span class="keyword">new</span> IllegalArgumentException(<span class="stringliteral">&quot;Paquete no permitido&quot;</span>);</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>            <span class="keywordflow">try</span> {</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>                var tipo = Class.forName(nombre, <span class="keyword">false</span>, getClass().getClassLoader())</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>                    .asSubclass(<a class="code hl_interface" href="interfacepe_1_1utp_1_1DocumentProcessor.html">DocumentProcessor</a>.class);</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>                var p = tipo.getConstructor().newInstance();</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>                <span class="keywordflow">if</span> (<a class="code hl_variable" href="classpe_1_1utp_1_1PluginManager.html#a7055587266d0fad19400895456b0a029">plugins</a>.putIfAbsent(p.id(),p) != <span class="keyword">null</span>)</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>                    <span class="keywordflow">throw</span> <span class="keyword">new</span> IllegalArgumentException(<span class="stringliteral">&quot;ID repetido &quot;</span> + p.id());</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>            } <span class="keywordflow">catch</span> (ReflectiveOperationException | ClassCastException e) {</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>                <span class="keywordflow">throw</span> <span class="keyword">new</span> IllegalArgumentException(<span class="stringliteral">&quot;Plugin inválido &quot;</span> + nombre, e);</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>            }</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>        }</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    }</div>
+</div>
+<div class="foldopen" id="foldopen00023" data-start="{" data-end="}">
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="classpe_1_1utp_1_1PluginManager.html#a5ebf794588b17c3250cc000e0924fd17">   23</a></span>    <span class="keyword">public</span> <a class="code hl_interface" href="interfacepe_1_1utp_1_1DocumentProcessor.html">DocumentProcessor</a> <a class="code hl_function" href="classpe_1_1utp_1_1PluginManager.html#a5ebf794588b17c3250cc000e0924fd17">obtener</a>(String <span class="keywordtype">id</span>, <a class="code hl_function" href="namespacepe_1_1utp.html#afc5f2b17a3ec50eceb9e49e0219155a4">Context</a> c) {</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>        var p = <a class="code hl_variable" href="classpe_1_1utp_1_1PluginManager.html#a7055587266d0fad19400895456b0a029">plugins</a>.get(<span class="keywordtype">id</span>);</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>        <span class="keywordflow">if</span> (p == <span class="keyword">null</span> || !p.supports(c)) <span class="keywordflow">throw</span> <span class="keyword">new</span> IllegalStateException(<span class="stringliteral">&quot;Plugin no disponible &quot;</span> + <span class="keywordtype">id</span>);</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>        <span class="keywordflow">return</span> p;</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    }</div>
+</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="classpe_1_1utp_1_1PluginManager.html#afccfa1cafd8ff18ad02f5963838cc049">   28</a></span>    <span class="keyword">public</span> Set&lt;String&gt; <a class="code hl_function" href="classpe_1_1utp_1_1PluginManager.html#afccfa1cafd8ff18ad02f5963838cc049">disponibles</a>() { <span class="keywordflow">return</span> Set.copyOf(<a class="code hl_variable" href="classpe_1_1utp_1_1PluginManager.html#a7055587266d0fad19400895456b0a029">plugins</a>.keySet()); }</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>}</div>
+</div>
+<div class="ttc" id="aclasspe_1_1utp_1_1PluginManager_html"><div class="ttname"><a href="classpe_1_1utp_1_1PluginManager.html">pe.utp.PluginManager</a></div><div class="ttdef"><b>Definition</b> <a href="PluginManager_8java_source.html#l00006">PluginManager.java:6</a></div></div>
+<div class="ttc" id="aclasspe_1_1utp_1_1PluginManager_html_a1806e4a236472fe861cfff9321075173"><div class="ttname"><a href="classpe_1_1utp_1_1PluginManager.html#a1806e4a236472fe861cfff9321075173">pe.utp.PluginManager.PluginManager</a></div><div class="ttdeci">PluginManager(List&lt; String &gt; nombres)</div><div class="ttdef"><b>Definition</b> <a href="PluginManager_8java_source.html#l00009">PluginManager.java:9</a></div></div>
+<div class="ttc" id="aclasspe_1_1utp_1_1PluginManager_html_a5ebf794588b17c3250cc000e0924fd17"><div class="ttname"><a href="classpe_1_1utp_1_1PluginManager.html#a5ebf794588b17c3250cc000e0924fd17">pe.utp.PluginManager.obtener</a></div><div class="ttdeci">DocumentProcessor obtener(String id, Context c)</div><div class="ttdef"><b>Definition</b> <a href="PluginManager_8java_source.html#l00023">PluginManager.java:23</a></div></div>
+<div class="ttc" id="aclasspe_1_1utp_1_1PluginManager_html_a7055587266d0fad19400895456b0a029"><div class="ttname"><a href="classpe_1_1utp_1_1PluginManager.html#a7055587266d0fad19400895456b0a029">pe.utp.PluginManager.plugins</a></div><div class="ttdeci">final Map&lt; String, DocumentProcessor &gt; plugins</div><div class="ttdef"><b>Definition</b> <a href="PluginManager_8java_source.html#l00007">PluginManager.java:7</a></div></div>
+<div class="ttc" id="aclasspe_1_1utp_1_1PluginManager_html_afccfa1cafd8ff18ad02f5963838cc049"><div class="ttname"><a href="classpe_1_1utp_1_1PluginManager.html#afccfa1cafd8ff18ad02f5963838cc049">pe.utp.PluginManager.disponibles</a></div><div class="ttdeci">Set&lt; String &gt; disponibles()</div><div class="ttdef"><b>Definition</b> <a href="PluginManager_8java_source.html#l00028">PluginManager.java:28</a></div></div>
+<div class="ttc" id="ainterfacepe_1_1utp_1_1DocumentProcessor_html"><div class="ttname"><a href="interfacepe_1_1utp_1_1DocumentProcessor.html">pe.utp.DocumentProcessor</a></div><div class="ttdef"><b>Definition</b> <a href="DocumentProcessor_8java_source.html#l00004">DocumentProcessor.java:4</a></div></div>
+<div class="ttc" id="anamespacepe_1_1utp_html_afc5f2b17a3ec50eceb9e49e0219155a4"><div class="ttname"><a href="namespacepe_1_1utp.html#afc5f2b17a3ec50eceb9e49e0219155a4">pe.utp.Context</a></div><div class="ttdeci">record Context(int bytes, long latenciaMs, int limiteBytes, long limiteMs)</div><div class="ttdef"><b>Definition</b> <a href="Context_8java_source.html#l00004">Context.java:4</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Generado por&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

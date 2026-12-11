@@ -1,0 +1,33 @@
+DOCUMENTOS | 102400 bytes | 500 ms | [Precise, Fast, Safe]
+
+1 Texto   2 Archivo TXT   3 Historial   4 Anotar   5 Eliminar   6 Demo   0 Salir
+
+#5 | extenso.txt | Precise | 2026-12-10T22:31:05.636260814Z | 126000 bytes
+Anterior: 0 ms | Actual: 18 ms | Tamaño igual o superior al límite
+Caracteres = 120000, palabras = 24000. Distintas = 3, más frecuente = agua (12000)
+Nota: Sin nota
+
+#4 | breve.txt | Fast | 2026-12-10T22:31:05.609739773Z | 48 bytes
+Anterior: 0 ms | Actual: 0 ms | Tamaño y latencia normales
+Caracteres = 46, palabras = 7. Conteo básico
+Nota: Sin nota
+
+#3 | DEMO-3 | Precise | 2026-12-10T22:31:05.607262603Z | 102408 bytes
+Anterior: 15 ms | Actual: 40 ms | Tamaño igual o superior al límite
+Caracteres = 102408, palabras = 25602. Distintas = 2, más frecuente = sol (17068)
+Nota: Sin nota
+
+#2 | DEMO-2 | Safe | 2026-12-10T22:31:05.499466126Z | 14 bytes
+Anterior: 600 ms | Actual: 15 ms | Latencia anterior superior al límite
+Caracteres = 14, palabras = 2. Controles inesperados = 0
+Nota: Sin nota
+
+#1 | DEMO-1 | Fast | 2026-12-10T22:31:05.486102438Z | 12 bytes
+Anterior: 0 ms | Actual: 600 ms | Tamaño y latencia normales
+Caracteres = 12, palabras = 3. Conteo básico
+Nota: Prueba UTP
+
+1 Texto   2 Archivo TXT   3 Historial   4 Anotar   5 Eliminar   6 Demo   0 Salir
+ID > Escriba SI para confirmar > Eliminado
+
+1 Texto   2 Archivo TXT   3 Historial   4 Anotar   5 Eliminar   6 Demo   0 Salir

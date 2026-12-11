@@ -1,0 +1,33 @@
+DOCUMENTOS | 102400 bytes | 500 ms | [Fast, Safe, Precise]
+
+1 Texto   2 Archivo TXT   3 Historial   4 Anotar   5 Eliminar   6 Demo   0 Salir
+DEMO | Reloj simulado. Los algoritmos y JDBC se ejecutan realmente.
+#1  DEMO-1  |  Fast  |  12 bytes  |  anterior 0 ms  |  actual 600 ms
+Tamaño y latencia normales
+Caracteres = 12, palabras = 3. Conteo básico
+Regla aplicada: 12 bytes < 102400 bytes y 0 ms <= 500 ms
+#2  DEMO-2  |  Safe  |  14 bytes  |  anterior 600 ms  |  actual 15 ms
+Latencia anterior superior al límite
+Caracteres = 14, palabras = 2. Controles inesperados = 0
+Regla aplicada: 14 bytes < 102400 bytes y 600 ms > 500 ms
+#3  DEMO-3  |  Precise  |  102408 bytes  |  anterior 15 ms  |  actual 40 ms
+Tamaño igual o superior al límite
+Caracteres = 102408, palabras = 25602. Distintas = 2, más frecuente = sol (17068)
+Regla aplicada: 102408 bytes >= 102400 bytes (prioridad de tamaño)
+
+1 Texto   2 Archivo TXT   3 Historial   4 Anotar   5 Eliminar   6 Demo   0 Salir
+Ruta sin comillas > #4  breve.txt  |  Fast  |  48 bytes  |  anterior 0 ms  |  actual 0 ms
+Tamaño y latencia normales
+Caracteres = 46, palabras = 7. Conteo básico
+Regla aplicada: 48 bytes < 102400 bytes y 0 ms <= 500 ms
+
+1 Texto   2 Archivo TXT   3 Historial   4 Anotar   5 Eliminar   6 Demo   0 Salir
+Ruta sin comillas > #5  extenso.txt  |  Precise  |  126000 bytes  |  anterior 0 ms  |  actual 18 ms
+Tamaño igual o superior al límite
+Caracteres = 120000, palabras = 24000. Distintas = 3, más frecuente = agua (12000)
+Regla aplicada: 126000 bytes >= 102400 bytes (prioridad de tamaño)
+
+1 Texto   2 Archivo TXT   3 Historial   4 Anotar   5 Eliminar   6 Demo   0 Salir
+ID > Nota > Nota actualizada
+
+1 Texto   2 Archivo TXT   3 Historial   4 Anotar   5 Eliminar   6 Demo   0 Salir

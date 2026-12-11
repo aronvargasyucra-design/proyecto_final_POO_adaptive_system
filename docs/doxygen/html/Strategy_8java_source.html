@@ -1,0 +1,105 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Procesador adaptativo de documentos: Archivo de código fuente plugin-api/src/main/java/pe/utp/Strategy.java</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Procesador adaptativo de documentos
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Buscar');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function() { init_codefold(0); });
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_c794da49e2581e3c56ee52731a7c908c.html">plugin-api</a></li><li class="navelem"><a class="el" href="dir_a10d8a053d95a398f00a1bd096efdbd0.html">src</a></li><li class="navelem"><a class="el" href="dir_66dd647ccfd7d262feb7dddbb551d25f.html">main</a></li><li class="navelem"><a class="el" href="dir_1506f1e9ea429df5732724e284a30287.html">java</a></li><li class="navelem"><a class="el" href="dir_ed261f15472666554ad43df50b28fde0.html">pe</a></li><li class="navelem"><a class="el" href="dir_b11ec60cc4eea79a220ced87f56b440f.html">utp</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle"><div class="title">Strategy.java</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="Strategy_8java.html">Ir a la documentación de este archivo.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="keyword">package </span>pe.utp;</div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
+<div class="foldopen" id="foldopen00004" data-start="{" data-end="};">
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno"><a class="line" href="interfacepe_1_1utp_1_1Strategy.html">    4</a></span><span class="keyword">public</span> <span class="keyword">interface </span><a class="code hl_interface" href="interfacepe_1_1utp_1_1Strategy.html">Strategy</a>&lt;I,O&gt; {</div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno"><a class="line" href="interfacepe_1_1utp_1_1Strategy.html#a1311a8a9731bf858c6ca9d77195ce4db">    5</a></span>    String <a class="code hl_function" href="interfacepe_1_1utp_1_1Strategy.html#a1311a8a9731bf858c6ca9d77195ce4db">id</a>();</div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno"><a class="line" href="interfacepe_1_1utp_1_1Strategy.html#ae7852737d0e5599644eed5c90297270d">    6</a></span>    <span class="keywordtype">boolean</span> <a class="code hl_function" href="interfacepe_1_1utp_1_1Strategy.html#ae7852737d0e5599644eed5c90297270d">supports</a>(<a class="code hl_function" href="namespacepe_1_1utp.html#afc5f2b17a3ec50eceb9e49e0219155a4">Context</a> c);</div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno"><a class="line" href="interfacepe_1_1utp_1_1Strategy.html#a9f544a177855140c68237bb2c180f927">    7</a></span>    <a class="code hl_function" href="namespacepe_1_1utp.html#a624bc4fe485b96447b4073b108c37d8f">Result&lt;O&gt;</a> <a class="code hl_function" href="interfacepe_1_1utp_1_1Strategy.html#a9f544a177855140c68237bb2c180f927">execute</a>(I input);</div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span>}</div>
+</div>
+<div class="ttc" id="ainterfacepe_1_1utp_1_1Strategy_html"><div class="ttname"><a href="interfacepe_1_1utp_1_1Strategy.html">pe.utp.Strategy</a></div><div class="ttdef"><b>Definition</b> <a href="Strategy_8java_source.html#l00004">Strategy.java:4</a></div></div>
+<div class="ttc" id="ainterfacepe_1_1utp_1_1Strategy_html_a1311a8a9731bf858c6ca9d77195ce4db"><div class="ttname"><a href="interfacepe_1_1utp_1_1Strategy.html#a1311a8a9731bf858c6ca9d77195ce4db">pe.utp.Strategy.id</a></div><div class="ttdeci">String id()</div></div>
+<div class="ttc" id="ainterfacepe_1_1utp_1_1Strategy_html_a9f544a177855140c68237bb2c180f927"><div class="ttname"><a href="interfacepe_1_1utp_1_1Strategy.html#a9f544a177855140c68237bb2c180f927">pe.utp.Strategy.execute</a></div><div class="ttdeci">Result&lt; O &gt; execute(I input)</div></div>
+<div class="ttc" id="ainterfacepe_1_1utp_1_1Strategy_html_ae7852737d0e5599644eed5c90297270d"><div class="ttname"><a href="interfacepe_1_1utp_1_1Strategy.html#ae7852737d0e5599644eed5c90297270d">pe.utp.Strategy.supports</a></div><div class="ttdeci">boolean supports(Context c)</div></div>
+<div class="ttc" id="anamespacepe_1_1utp_html_a624bc4fe485b96447b4073b108c37d8f"><div class="ttname"><a href="namespacepe_1_1utp.html#a624bc4fe485b96447b4073b108c37d8f">pe.utp.Result&lt; O &gt;</a></div><div class="ttdeci">record Result&lt; O &gt;(O valor)</div><div class="ttdef"><b>Definition</b> <a href="Result_8java_source.html#l00005">Result.java:5</a></div></div>
+<div class="ttc" id="anamespacepe_1_1utp_html_afc5f2b17a3ec50eceb9e49e0219155a4"><div class="ttname"><a href="namespacepe_1_1utp.html#afc5f2b17a3ec50eceb9e49e0219155a4">pe.utp.Context</a></div><div class="ttdeci">record Context(int bytes, long latenciaMs, int limiteBytes, long limiteMs)</div><div class="ttdef"><b>Definition</b> <a href="Context_8java_source.html#l00004">Context.java:4</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Generado por&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

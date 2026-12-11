@@ -1,0 +1,6 @@
+{
+  "limiteBytes": 102400,
+  "limiteMs": 500,
+  "url": "jdbc:h2:file:./data/documentos",
+  "plugins": ["pe.utp.FastProcessor", "pe.utp.SafeProcessor", "pe.utp.PreciseProcessor"]
+}

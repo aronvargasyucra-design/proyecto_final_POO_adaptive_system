@@ -1,0 +1,12 @@
+digraph db {
+graph [rankdir=LR,pad=.2]
+node [shape=record,style=filled,fontname="DejaVu Sans",fillcolor="#edf7f6",color="#12666c"]
+edge [fontname="DejaVu Sans",color="#154865"]
+I [label="{«interface» Repository\<T,K extends Number\>|+ guardar(T) : K\l+ listar() : List\<T\>\l+ anotar(K,String) : boolean\l+ eliminar(K) : boolean\l}"]
+R [label="{RegistroRepository|- db : Connection\l|+ guardar(), listar(), anotar(), eliminar()\l+ close()\l}"]
+H [label="{historial|PK id BIGINT IDENTITY\lfecha VARCHAR\lnombre VARCHAR\lbytes_doc INT\lanterior BIGINT\lplugin VARCHAR\lmotivo VARCHAR\ltiempo BIGINT\lresultado VARCHAR\lnota VARCHAR\l}"]
+R -> I [style=dashed,arrowhead=empty]
+R -> H [label=" JDBC"]
+R -> AutoCloseable [style=dashed,arrowhead=empty]
+Main -> R [label=" usa"]
+}

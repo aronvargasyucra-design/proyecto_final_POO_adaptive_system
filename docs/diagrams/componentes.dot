@@ -1,0 +1,11 @@
+digraph modulos {
+graph [rankdir=LR,pad=.24,nodesep=.4,ranksep=.7]
+node [shape=box,style="rounded,filled",color="#176466",fontname="DejaVu Sans",fillcolor="#e2f5f1",margin=".18,.15"]
+edge [color="#336480",arrowsize=.7]
+launcher -> {"adaptive-core" "plugins-java" "plugins-scala" persistence "plugin-api" domain}
+{"plugins-java" "plugins-scala" "adaptive-core"} -> "plugin-api"
+"plugin-api" -> domain
+persistence -> domain
+persistence -> H2 [label=" JDBC"]
+"plugins-scala" [fillcolor="#ffe6ca"]
+}

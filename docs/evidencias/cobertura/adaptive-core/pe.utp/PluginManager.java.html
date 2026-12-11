@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../../jacoco-resources/report.gif" type="image/gif"/><title>PluginManager.java</title><link rel="stylesheet" href="../../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../../index.html" class="el_report">launcher</a> &gt; <a href="../index.html" class="el_bundle">adaptive-core</a> &gt; <a href="index.source.html" class="el_package">pe.utp</a> &gt; <span class="el_source">PluginManager.java</span></div><h1>PluginManager.java</h1><pre class="source lang-java linenums">package pe.utp;
+
+import java.util.*;
+
+/** Carga únicamente procesadores de la aplicación desde su configuración local de confianza. */
+public final class PluginManager {
+<span class="fc" id="L7">    private final Map&lt;String,DocumentProcessor&gt; plugins = new LinkedHashMap&lt;&gt;();</span>
+
+<span class="fc" id="L9">    public PluginManager(List&lt;String&gt; nombres) {</span>
+<span class="fc bfc" id="L10" title="All 2 branches covered.">        for (String nombre : nombres) {</span>
+<span class="fc bfc" id="L11" title="All 2 branches covered.">            if (!nombre.startsWith(&quot;pe.utp.&quot;)) throw new IllegalArgumentException(&quot;Paquete no permitido&quot;);</span>
+            try {
+<span class="fc" id="L13">                var tipo = Class.forName(nombre, false, getClass().getClassLoader())</span>
+<span class="fc" id="L14">                    .asSubclass(DocumentProcessor.class);</span>
+<span class="fc" id="L15">                var p = tipo.getConstructor().newInstance();</span>
+<span class="fc bfc" id="L16" title="All 2 branches covered.">                if (plugins.putIfAbsent(p.id(),p) != null)</span>
+<span class="fc" id="L17">                    throw new IllegalArgumentException(&quot;ID repetido &quot; + p.id());</span>
+<span class="fc" id="L18">            } catch (ReflectiveOperationException | ClassCastException e) {</span>
+<span class="fc" id="L19">                throw new IllegalArgumentException(&quot;Plugin inválido &quot; + nombre, e);</span>
+<span class="fc" id="L20">            }</span>
+<span class="fc" id="L21">        }</span>
+<span class="fc" id="L22">    }</span>
+    public DocumentProcessor obtener(String id, Context c) {
+<span class="fc" id="L24">        var p = plugins.get(id);</span>
+<span class="fc bfc" id="L25" title="All 4 branches covered.">        if (p == null || !p.supports(c)) throw new IllegalStateException(&quot;Plugin no disponible &quot; + id);</span>
+<span class="fc" id="L26">        return p;</span>
+    }
+<span class="fc" id="L28">    public Set&lt;String&gt; disponibles() { return Set.copyOf(plugins.keySet()); }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>
